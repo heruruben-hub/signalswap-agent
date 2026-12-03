@@ -1,0 +1,14 @@
+{
+  "name": "signalswap-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Autonomous trading agent with ENS identity, swapping via the Uniswap API (testnet)",
+  "scripts": {
+    "spike": "node src/spike.mjs",
+    "quote": "node src/quote.mjs"
+  },
+  "dependencies": {
+    "viem": "^2.0.0"
+  }
+}
