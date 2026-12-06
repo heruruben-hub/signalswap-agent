@@ -6,7 +6,9 @@
   "description": "Autonomous trading agent with ENS identity, swapping via the Uniswap API (testnet)",
   "scripts": {
     "spike": "node src/spike.mjs",
-    "quote": "node src/quote.mjs"
+    "agent": "node src/agent.mjs",
+    "sampler": "node src/sampler.mjs",
+    "test": "node --test test/signal.test.mjs"
   },
   "dependencies": {
     "viem": "^2.0.0"

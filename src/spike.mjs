@@ -5,8 +5,10 @@ import { unichainSepolia, sepolia } from 'viem/chains';
 import { UNICHAIN_SEPOLIA as U, ETHEREUM_SEPOLIA as S, NATIVE_ETH } from './config.mjs';
 import { getQuote } from './uniswap.mjs';
 import fs from 'node:fs';
+import path from 'node:path';
+import { loadWallet, logDir } from './paths.mjs';
 
-const wallet = JSON.parse(fs.readFileSync(new URL('../../wallet.json', import.meta.url), 'utf8'));
+const wallet = loadWallet();
 const report = { at: new Date().toISOString(), agentWallet: wallet.address, checks: {} };
 
 const uni = createPublicClient({ chain: unichainSepolia, transport: http(U.rpc, { timeout: 30000, retryCount: 2 }) });
@@ -56,4 +58,5 @@ try {
 } catch (e) { report.checks.uniswapApiQuote.error = e.message; }
 
 console.log(JSON.stringify(report, null, 2));
-fs.writeFileSync(new URL('../../logs/spike-2026-12-03.json', import.meta.url), JSON.stringify(report, null, 2));
+fs.mkdirSync(logDir(), { recursive: true });
+fs.writeFileSync(path.join(logDir(), 'spike-2026-12-03.json'), JSON.stringify(report, null, 2));

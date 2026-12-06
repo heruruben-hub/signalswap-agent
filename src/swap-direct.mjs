@@ -7,8 +7,9 @@ import { createPublicClient, createWalletClient, http, parseEther, formatEther, 
 import { unichainSepolia } from 'viem/chains';
 import { privateKeyToAccount } from 'viem/accounts';
 import { UNICHAIN_SEPOLIA as U } from './config.mjs';
+import { loadWallet } from './paths.mjs';
 
-const wallet = JSON.parse(fs.readFileSync(new URL('../../wallet.json', import.meta.url), 'utf8'));
+const wallet = loadWallet();
 const account = privateKeyToAccount(wallet.privateKey);
 const transport = http(U.rpc, { timeout: 30000, retryCount: 2 });
 const pub = createPublicClient({ chain: unichainSepolia, transport });
